@@ -1,6 +1,6 @@
 // Offline support: pages are fetched fresh when online (network first) and the
 // last saved copy is used when offline. Built assets are cached on first use.
-const CACHE = "sktech-v1";
+const CACHE = "sktech-v2";
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.add("/"))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))));

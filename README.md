@@ -17,7 +17,7 @@ Sab files user ke apne browser mein process hoti hain — server par upload nahi
 ## Settings (Vercel → Project → Settings → Environment Variables)
 | Naam | Kya hai |
 |---|---|
-| `SITE_URL` | Website ka poora address, jaise `https://sk-tech.vercel.app` (domain lene ke baad badal dein) |
+| `SITE_URL` | (Optional) Website ka address. Na dein to Vercel ka asli production address khud lag jata hai — domain kharidne ke baad bhi. |
 | `CONTACT_EMAIL` | Contact page par dikhne wala email |
 | `ADSENSE_CLIENT` | AdSense approval ke baad: `ca-pub-xxxxxxxxxxxxxxxx` — ads aur `ads.txt` khud lag jayenge |
 | `VITE_EXE_URL` | Windows installer (.exe) ka download link |

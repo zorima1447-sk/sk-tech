@@ -15,7 +15,10 @@ function findPages(dir, out = []) {
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
-  const SITE_URL = (env.SITE_URL || "https://sk-tech.vercel.app").replace(/\/$/, "");
+  // Website address for canonical links and the sitemap. On Vercel the real
+  // production domain is used automatically (also after a custom domain is added).
+  const prod = env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : "";
+  const SITE_URL = (env.SITE_URL || prod || "https://sk-tech-five.vercel.app").replace(/\/$/, "");
   const ADSENSE = env.ADSENSE_CLIENT || ""; // e.g. ca-pub-1234567890123456
   const EMAIL = env.CONTACT_EMAIL || "";
   const contact = EMAIL

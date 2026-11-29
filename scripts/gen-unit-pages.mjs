@@ -75,8 +75,10 @@ page("units/currency.html", {
     <div style="display:flex;align-items:end"><button class="btn ghost" id="swap" type="button" style="width:100%;margin-top:8px">⇅ Swap</button></div>
     <div><label for="to">To</label><select id="to"><option>Loading…</option></select></div>
   </div>
+  <label class="check" style="margin-top:14px"><input type="checkbox" id="use-mine"> Use my own (local) rate <span class="urdu" style="display:inline">— اپنا مقامی ریٹ</span></label>
+  <div id="mine-box" hidden><label for="myrate" id="myrate-label">1 USD = ? PKR</label><input id="myrate" inputmode="decimal" placeholder="e.g. 285.50"></div>
   <div class="result" id="out">Loading today's rates…</div>
-  <p class="small muted" id="src"></p>
+  <p class="small muted" id="src">Loading today's rates…</p>
 </div>
 <div class="card"><h2 style="margin-top:0">Popular currencies</h2><div class="result" style="margin-top:0"><table id="table"></table></div></div>`,
 });
@@ -95,7 +97,9 @@ writeFileSync("units/index.html", `<!doctype html>
 <h1>Units &amp; Currency</h1>
 <p class="muted">Convert any measurement, and money at today's rate. <span class="urdu">ہر قسم کی پیمائش اور کرنسی آج کے ریٹ پر</span></p>
 <div class="grid">
-  <a class="tile" href="/units/currency"><div class="ico">💱</div><h3>Currency Converter</h3><p>Today's rates: USD, SAR, AED, GBP to PKR and more.</p></a>
+  <a class="tile" href="/units/currency"><div class="ico">💱</div><h3>Currency Converter</h3><p>Today's rates or your own local rate: USD, SAR, AED, GBP to PKR.</p></a>
+  <a class="tile" href="/units/oil-barrel"><div class="ico">🛢️</div><h3>Oil Barrel Converter</h3><p>Barrels to litres and gallons, $/barrel to Rs/litre.</p></a>
+  <a class="tile" href="/calculators/gold-silver"><div class="ico">🥇</div><h3>Gold, Silver &amp; Copper</h3><p>Tola, masha, ratti, karat and making charges.</p></a>
 ${Object.entries(UNITS).map(([cat, c]) => `  <a class="tile" href="/units/${cat}"><div class="ico">${c.icon}</div><h3>${c.title}</h3><p>${Object.values(c.units).map((u) => u[0].replace(/ \(.*\)$/, "")).slice(0, 5).join(", ")}…</p></a>`).join("\n")}
 </div>
 <!--#ad-->

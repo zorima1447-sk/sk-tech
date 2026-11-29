@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gold, Silver & Copper Calculator – Tola, Karat, Making Charges | SK Tech</title>
+<meta name="description" content="Calculate the price of gold, silver, copper or platinum by tola, masha, ratti or grams. Karat purity (24K, 22K, 21K, 18K), making charges and deduction. Today's international rate in PKR.">
+<meta property="og:title" content="Gold, Silver & Copper Calculator – Tola, Karat, Making Charges | SK Tech">
+<meta property="og:description" content="Calculate the price of gold, silver, copper or platinum by tola, masha, ratti or grams. Karat purity (24K, 22K, 21K, 18K), making charges and deduction. Today's international rate in PKR.">
+<!--#head-->
+</head>
+<body>
+<!--#header-->
+<main class="container">
+<div class="crumbs"><a href="/calculators">Calculators</a> › Gold, Silver &amp; Copper</div>
+<h1>Gold, Silver &amp; Copper Calculator</h1>
+<p class="muted">Price of jewellery, bars or scrap metal by weight and purity. <span class="urdu">سونا، چاندی، تانبا — تولہ، ماشہ، رتی، کیرٹ اور مزدوری کے ساتھ قیمت</span></p>
+<div class="card">
+  <div class="tabs" id="metals">
+    <button data-m="gold" class="on">🥇 Gold</button><button data-m="silver">🥈 Silver</button>
+    <button data-m="copper">🟠 Copper</button><button data-m="platinum">⚪ Platinum</button>
+  </div>
+  <h3 style="margin:6px 0 0">Weight</h3>
+  <div class="row">
+    <div><label for="tola">Tola</label><input id="tola" inputmode="decimal" value="1"></div>
+    <div><label for="masha">Masha</label><input id="masha" inputmode="decimal" placeholder="0"></div>
+    <div><label for="ratti">Ratti</label><input id="ratti" inputmode="decimal" placeholder="0"></div>
+    <div><label for="grams">Grams</label><input id="grams" inputmode="decimal" placeholder="0"></div>
+  </div>
+  <p class="small muted">Fill any of the boxes — they are added together (1 tola = 12 masha = 96 ratti = 11.664 g). For kilograms or ounces use the grams box (1 kg = 1000 g, 1 troy oz = 31.103 g).</p>
+  <h3 style="margin:6px 0 0">Purity</h3>
+  <div class="row">
+    <div><label for="purity">Purity / karat</label><select id="purity"></select></div>
+    <div id="custom-box" hidden><label for="custom">Purity (%)</label><input id="custom" inputmode="decimal" value="100"></div>
+  </div>
+  <h3 style="margin:6px 0 0">Rate</h3>
+  <div class="row">
+    <div><label for="rate">Rate (Rs)</label><input id="rate" inputmode="decimal" placeholder="today's rate"></div>
+    <div><label for="per">Rate is per</label><select id="per"><option value="11.6638038">Tola</option><option value="10">10 grams</option><option value="1">Gram</option><option value="1000">Kilogram</option><option value="31.1034768">Troy ounce</option></select></div>
+    <div><label for="ratefor">Rate is for</label><select id="ratefor"><option value="pure">Pure metal (24K / 999)</option><option value="this">The purity selected above</option></select></div>
+  </div>
+  <div class="actions" style="margin-top:4px"><button class="btn ghost sm" id="live" type="button">🌐 Use today's international rate</button><span class="small muted" id="live-msg"></span></div>
+  <h3 style="margin:14px 0 0">Charges (optional)</h3>
+  <div class="row">
+    <div><label for="making">Making charges</label><input id="making" inputmode="decimal" placeholder="0"></div>
+    <div><label for="maketype">Making charges are</label><select id="maketype"><option value="pct">% of metal value</option><option value="gram">Rs per gram</option><option value="tola">Rs per tola</option><option value="fixed">Fixed amount (Rs)</option></select></div>
+    <div><label for="deduct">Deduction / wastage (%)</label><input id="deduct" inputmode="decimal" placeholder="0"></div>
+  </div>
+  <p class="small muted">Deduction (katoti) is usually taken when selling old jewellery. Local market (sarafa) rates differ from international rates — always use your local rate for buying or selling.</p>
+  <div class="result" id="out"></div>
+</div>
+<!--#ad-->
+<div class="content">
+  <h2>How the price is calculated</h2>
+  <p>Total weight × purity gives the pure metal weight. If your rate is for pure metal (for example the 24K rate per tola), the value is pure weight × rate. If your rate is already for the selected purity, the value is total weight × rate. Making charges are added, and a deduction (wastage) is subtracted.</p>
+  <p>Need zakat on gold or silver? Use the <a href="/calculators/zakat">Zakat Calculator</a>.</p>
+</div>
+</main>
+<!--#footer-->
+<script type="module" src="/src/common.js"></script>
+<script type="module" src="/src/tools/metals.js"></script>
+</body>
+</html>

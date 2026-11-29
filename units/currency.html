@@ -21,8 +21,10 @@
     <div style="display:flex;align-items:end"><button class="btn ghost" id="swap" type="button" style="width:100%;margin-top:8px">⇅ Swap</button></div>
     <div><label for="to">To</label><select id="to"><option>Loading…</option></select></div>
   </div>
+  <label class="check" style="margin-top:14px"><input type="checkbox" id="use-mine"> Use my own (local) rate <span class="urdu" style="display:inline">— اپنا مقامی ریٹ</span></label>
+  <div id="mine-box" hidden><label for="myrate" id="myrate-label">1 USD = ? PKR</label><input id="myrate" inputmode="decimal" placeholder="e.g. 285.50"></div>
   <div class="result" id="out">Loading today's rates…</div>
-  <p class="small muted" id="src"></p>
+  <p class="small muted" id="src">Loading today's rates…</p>
 </div>
 <div class="card"><h2 style="margin-top:0">Popular currencies</h2><div class="result" style="margin-top:0"><table id="table"></table></div></div>
 <!--#ad-->

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Oil Barrel Converter – Barrels to Litres, Gallons & Price per Litre | SK Tech</title>
+<meta name="description" content="Convert oil barrels to litres, gallons and cubic metres, and crude oil price per barrel (USD) to price per litre in rupees.">
+<meta property="og:title" content="Oil Barrel Converter – Barrels to Litres, Gallons & Price per Litre | SK Tech">
+<meta property="og:description" content="Convert oil barrels to litres, gallons and cubic metres, and crude oil price per barrel (USD) to price per litre in rupees.">
+<!--#head-->
+</head>
+<body>
+<!--#header-->
+<main class="container">
+<div class="crumbs"><a href="/units">Units &amp; Currency</a> › Oil Barrel</div>
+<h1>Oil Barrel Converter</h1>
+<p class="muted">1 oil barrel = 42 US gallons = 158.987 litres. <span class="urdu">تیل کا بیرل — لیٹر، گیلن، اور فی لیٹر قیمت</span></p>
+<div class="card">
+  <h3 style="margin:0">Quantity</h3>
+  <div class="row">
+    <div><label for="qty">Amount</label><input id="qty" inputmode="decimal" value="1"></div>
+    <div><label for="qunit">Unit</label><select id="qunit"><option value="bbl">Oil barrel (bbl)</option><option value="l">Litre</option><option value="gal">US gallon</option><option value="galuk">UK gallon</option><option value="m3">Cubic metre</option></select></div>
+  </div>
+  <div class="result" id="qout"></div>
+</div>
+<div class="card">
+  <h3 style="margin:0">Price per barrel → price per litre</h3>
+  <div class="row">
+    <div><label for="price">Price per barrel (USD)</label><input id="price" inputmode="decimal" value="75"></div>
+    <div><label for="usdpkr">1 USD = ? PKR</label><input id="usdpkr" inputmode="decimal" placeholder="loading today's rate…"></div>
+  </div>
+  <p class="small muted" id="rsrc"></p>
+  <div class="result" id="pout"></div>
+  <p class="small muted">This is the crude oil cost only — petrol and diesel pump prices also include refining, freight, taxes and margins.</p>
+</div>
+<!--#ad-->
+</main>
+<!--#footer-->
+<script type="module" src="/src/common.js"></script>
+<script type="module" src="/src/tools/barrel.js"></script>
+</body>
+</html>

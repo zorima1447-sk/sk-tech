@@ -28,7 +28,9 @@ export const UNITS = {
     ml: ["Millilitre (ml)", 0.001], l: ["Litre (L)", 1], m3: ["Cubic metre (m³)", 1000],
     tsp: ["Teaspoon (US)", 0.00492892159375], tbsp: ["Tablespoon (US)", 0.01478676478125], cup: ["Cup (US)", 0.2365882365],
     floz: ["Fluid ounce (US)", 0.0295735295625], pt: ["Pint (US)", 0.473176473], qt: ["Quart (US)", 0.946352946],
-    gal: ["Gallon (US)", 3.785411784], galuk: ["Gallon (UK)", 4.54609], in3: ["Cubic inch", 0.016387064], ft3: ["Cubic foot", 28.316846592],
+    gal: ["Gallon (US)", 3.785411784], galuk: ["Gallon (UK)", 4.54609],
+    bbl: ["Barrel (oil, 42 US gal)", 158.987294928], bblus: ["Barrel (US fluid, 31.5 gal)", 119.240471196],
+    bblbeer: ["Barrel (US beer, 31 gal)", 117.347765304], bbluk: ["Barrel (UK, 36 imp gal)", 163.65924], in3: ["Cubic inch", 0.016387064], ft3: ["Cubic foot", 28.316846592],
   } },
   speed: { title: "Speed", icon: "🚗", base: "ms", units: {
     ms: ["Metre per second (m/s)", 1], kmh: ["Kilometre per hour (km/h)", 1 / 3.6], mph: ["Mile per hour (mph)", 0.44704],

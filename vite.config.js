@@ -59,6 +59,7 @@ export default defineConfig(({ mode }) => {
               .replace("<!--#footer-->", part("footer.html"))
               .replaceAll("<!--#ad-->", adSlot)
               .replace("<!--#contact-->", contact)
+              .replace("<!--#converter-tiles-->", part("converter-tiles.html"))
               .replace("<!--#adsense-->", adsHead)
               .replaceAll("%SITE_URL%", SITE_URL)
               .replaceAll("%PAGE_URL%", SITE_URL + (url === "/" ? "/" : url))

@@ -15,6 +15,7 @@ let metal = "gold";
 const val = (id) => { const v = parseFloat($(id).value.replace(/,/g, "")); return Number.isFinite(v) ? v : 0; };
 
 function setMetal(m) {
+  if (m !== metal) $("#rate").value = ""; // a gold rate must not be used for silver etc.
   metal = m;
   $$("#metals button").forEach((b) => b.classList.toggle("on", b.dataset.m === m));
   $("#purity").replaceChildren(...PURITY[m].map(([l, p]) => new Option(l, p)), new Option("Other (enter %)", "custom"));

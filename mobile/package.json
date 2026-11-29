@@ -5,6 +5,7 @@
   "description": "SK Tech Android app (Capacitor)",
   "dependencies": {
     "@capacitor/android": "^8.6.3",
+    "@capacitor/browser": "^8.0.5",
     "@capacitor/cli": "^8.6.3",
     "@capacitor/core": "^8.6.3",
     "@capacitor/filesystem": "^8.0.0",

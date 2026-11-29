@@ -14,6 +14,19 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   navigator.serviceWorker.register("/sw.js").catch(() => {});
 }
 
+// ---- Android app: links to other websites (downloads, sources) open in the phone's browser ----
+if (window.Capacitor?.isNativePlatform?.()) {
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest?.("a[href]");
+    if (!a) return;
+    const url = new URL(a.href, location.href);
+    if (/^https?:$/.test(url.protocol) && url.origin !== location.origin) {
+      e.preventDefault();
+      openOutside(url.href);
+    }
+  });
+}
+
 // ---- Android app: tell the user when a newer version is available ----
 const APP_VERSION = import.meta.env.VITE_APP_VERSION;
 if (APP_VERSION && window.Capacitor?.isNativePlatform?.()) checkAppUpdate();
@@ -33,11 +46,22 @@ async function checkAppUpdate() {
     const bar = document.createElement("div");
     bar.className = "update-bar";
     bar.innerHTML = `<span>🔔 New version ${latest} is available <span class="urdu" style="display:inline;color:inherit">— نیا ورژن</span></span>
-      <a class="btn sm" href="https://github.com/zorima1447-sk/sk-tech/releases/latest/download/SK-Tech.apk">Update</a>
+      <button class="btn sm upd" type="button">Update</button>
       <button class="btn ghost sm" type="button" aria-label="Later">✕</button>`;
-    bar.querySelector("button").onclick = () => { sessionStorage.setItem("sktech-update-hidden", latest); bar.remove(); };
+    bar.querySelector(".upd").onclick = () => openOutside("https://github.com/zorima1447-sk/sk-tech/releases/latest/download/SK-Tech.apk");
+    bar.querySelector("button.ghost").onclick = () => { sessionStorage.setItem("sktech-update-hidden", latest); bar.remove(); };
     document.body.prepend(bar);
   } catch { /* offline: check again next time */ }
+}
+
+/** Android app: the WebView cannot download files itself, so open the link in the
+ *  phone's browser (Chrome), which downloads the APK and offers to install it. */
+export function openOutside(url) {
+  const cap = window.Capacitor;
+  try {
+    if (cap?.isNativePlatform?.()) { cap.registerPlugin("Browser").open({ url }); return; }
+  } catch { /* fall back below */ }
+  window.open(url, "_blank");
 }
 
 /** true if version a (e.g. "1.0.12") is newer than b */

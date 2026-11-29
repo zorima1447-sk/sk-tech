@@ -1,7 +1,12 @@
 import { $, $$ } from "../common.js";
 
 // Direct download links for the installers (set in Vercel: VITE_EXE_URL, VITE_APK_URL).
-const LINKS = { exe: import.meta.env.VITE_EXE_URL || "", apk: import.meta.env.VITE_APK_URL || "" };
+// Defaults: the newest GitHub Release (built automatically by .github/workflows/apps.yml).
+const REL = "https://github.com/zorima1447-sk/sk-tech/releases/latest/download/";
+const LINKS = {
+  exe: import.meta.env.VITE_EXE_URL || REL + "SK-Tech-Setup.exe",
+  apk: import.meta.env.VITE_APK_URL || REL + "SK-Tech.apk",
+};
 $$(".dl").forEach((el) => {
   const url = LINKS[el.dataset.kind];
   if (url) el.querySelector("a").href = url;

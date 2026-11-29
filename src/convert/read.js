@@ -34,7 +34,7 @@ export function detectKind(file) {
 
 export async function readFile(file, onProgress = () => {}) {
   const kind = detectKind(file);
-  const doc = { name: baseName(file.name), kind, blocks: [], sheets: null, pdf: null };
+  const doc = { name: baseName(file.name), kind, blocks: [], sheets: null, pdf: null, file };
   await READERS[kind](file, doc, onProgress);
   if (!doc.sheets) doc.sheets = sheetsFromBlocks(doc.blocks);
   return doc;
@@ -83,7 +83,9 @@ const READERS = {
     const ExcelJS = (await import("exceljs")).default;
     const wb = new ExcelJS.Workbook();
     await wb.xlsx.load(await file.arrayBuffer());
-    doc.sheets = wb.worksheets.filter((ws) => ws.state !== "hidden").map((ws) => ({ name: ws.name, rows: sheetRows(ws) }));
+    doc.sheets = wb.worksheets.filter((ws) => ws.state !== "hidden").map((ws) => ({ name: ws.name, rows: sheetRows(ws) }))
+      .filter((s) => s.rows.length); // skip empty sheets
+    if (!doc.sheets.length) doc.sheets = [{ name: "Sheet1", rows: [] }];
     doc.sheets.forEach((s, i) => {
       if (i) doc.blocks.push({ t: "br" });
       doc.blocks.push({ t: "h", level: 2, text: s.name });

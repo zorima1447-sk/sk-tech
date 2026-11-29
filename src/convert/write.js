@@ -24,11 +24,37 @@ export function targetsFor(kind, doc) {
   return all.filter((o) => o !== same);
 }
 
-export async function convert(doc, to, onProgress = () => {}) {
+/** Conversions that can keep the exact look of the original. */
+export const SAME_LAYOUT = { docx: ["pdf", "jpg", "png"], xlsx: ["pdf", "jpg", "png"], pptx: ["pdf", "jpg", "png"], pdf: ["docx"] };
+export const hasSameLayout = (kind, to) => (SAME_LAYOUT[kind] || []).includes(to);
+
+async function sameLayout(doc, to, onProgress) {
+  const L = await import("./layout.js");
+  let pics;
+  if (doc.kind === "pdf") pics = await L.renderPdfPages(doc.pdf, onProgress);
+  else if (doc.kind === "docx") pics = await L.renderDocxPages(doc.file, onProgress);
+  else if (doc.kind === "xlsx") pics = await L.renderXlsxSheets(doc.file, onProgress);
+  else pics = await L.renderPptxSlides(doc.file, onProgress);
+  onProgress("Saving…");
+  if (to === "pdf") return L.picturesToPdf(pics);
+  if (to === "docx") return L.picturesToDocx(pics);
+  return L.picturesToImages(pics, to === "png" ? "image/png" : "image/jpeg", doc.name);
+}
+
+/** mode "same" keeps the original look where possible; "simple" gives editable text. */
+export async function convert(doc, to, onProgress = () => {}, mode = "same") {
   const out = OUTPUTS[to];
-  const res = await WRITERS[to](doc, onProgress);
-  if (res.files) return res; // several files (images) -> zip handled by caller
-  return { blob: res instanceof Blob ? res : new Blob([res], { type: out.mime }), name: `${doc.name}.${out.ext}` };
+  let res, note = "";
+  if (mode === "same" && hasSameLayout(doc.kind, to)) {
+    try { res = await sameLayout(doc, to, onProgress); }
+    catch (e) {
+      // could not draw this file exactly: still give the user a simple version
+      note = `The exact layout could not be kept for this file (${e.message}), so a simple version was made.`;
+      res = await WRITERS[to](doc, onProgress);
+    }
+  } else res = await WRITERS[to](doc, onProgress);
+  if (res.files) return { ...res, note }; // several files (images) -> zip handled by caller
+  return { blob: res instanceof Blob ? res : new Blob([res], { type: out.mime }), name: `${doc.name}.${out.ext}`, note };
 }
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));

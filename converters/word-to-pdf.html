@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Word to PDF Converter Online Free | SK Tech</title>
-<meta name="description" content="Convert Word to PDF online for free. Turn a Word document into a PDF with headings, lists, tables and pictures. Private — your file never leaves your device.">
+<meta name="description" content="Convert Word to PDF online for free. Turn a Word document into a PDF that looks exactly like the original. Private — your file never leaves your device.">
 <meta property="og:title" content="Word to PDF Converter Online Free | SK Tech">
-<meta property="og:description" content="Convert Word to PDF online for free. Turn a Word document into a PDF with headings, lists, tables and pictures. Private — your file never leaves your device.">
+<meta property="og:description" content="Convert Word to PDF online for free. Turn a Word document into a PDF that looks exactly like the original. Private — your file never leaves your device.">
 <!--#head-->
 </head>
 <body>
@@ -13,10 +13,17 @@
 <main class="container" data-to="pdf" data-from="docx">
 <div class="crumbs"><a href="/converters">Converters</a> › Word to PDF</div>
 <h1>Word to PDF</h1>
-<p class="muted">Turn a Word document into a PDF with headings, lists, tables and pictures. <span class="urdu">Word فائل کو PDF میں تبدیل کریں</span></p>
+<p class="muted">Turn a Word document into a PDF that looks exactly like the original. <span class="urdu">Word فائل کو PDF میں تبدیل کریں</span></p>
 <div class="card">
   <div class="drop" id="drop"><input type="file"><div class="ico">📂</div><b>Click to choose a file</b> or drag &amp; drop it here<div class="small muted">Word (.docx) · Files stay on your device — nothing is uploaded.</div></div>
   <p id="info" style="margin:12px 0 0"></p>
+  <div id="modebox" hidden>
+    <div class="tabs" style="margin:10px 0 4px">
+      <label class="pill"><input type="radio" name="mode" value="same" checked> 🎯 Same layout as original</label>
+      <label class="pill"><input type="radio" name="mode" value="simple"> ✏️ Editable text</label>
+    </div>
+    <p class="small muted" id="mode-note"></p>
+  </div>
   <div class="status" id="status"></div>
   <div class="actions" id="targets"></div>
 </div>

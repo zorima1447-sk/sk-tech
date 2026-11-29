@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>PDF to Word Converter Online Free | SK Tech</title>
-<meta name="description" content="Convert PDF to Word online for free. Get the text and tables of a PDF into an editable Word document. Private — your file never leaves your device.">
+<meta name="description" content="Convert PDF to Word online for free. Make a Word file that looks exactly like the PDF, or an editable one. Private — your file never leaves your device.">
 <meta property="og:title" content="PDF to Word Converter Online Free | SK Tech">
-<meta property="og:description" content="Convert PDF to Word online for free. Get the text and tables of a PDF into an editable Word document. Private — your file never leaves your device.">
+<meta property="og:description" content="Convert PDF to Word online for free. Make a Word file that looks exactly like the PDF, or an editable one. Private — your file never leaves your device.">
 <!--#head-->
 </head>
 <body>
@@ -13,10 +13,17 @@
 <main class="container" data-to="docx" data-from="pdf">
 <div class="crumbs"><a href="/converters">Converters</a> › PDF to Word</div>
 <h1>PDF to Word</h1>
-<p class="muted">Get the text and tables of a PDF into an editable Word document. <span class="urdu">PDF فائل کو Word میں تبدیل کریں</span></p>
+<p class="muted">Make a Word file that looks exactly like the PDF, or an editable one. <span class="urdu">PDF فائل کو Word میں تبدیل کریں</span></p>
 <div class="card">
   <div class="drop" id="drop"><input type="file"><div class="ico">📂</div><b>Click to choose a file</b> or drag &amp; drop it here<div class="small muted">PDF (.pdf) · Files stay on your device — nothing is uploaded.</div></div>
   <p id="info" style="margin:12px 0 0"></p>
+  <div id="modebox" hidden>
+    <div class="tabs" style="margin:10px 0 4px">
+      <label class="pill"><input type="radio" name="mode" value="same" checked> 🎯 Same layout as original</label>
+      <label class="pill"><input type="radio" name="mode" value="simple"> ✏️ Editable text</label>
+    </div>
+    <p class="small muted" id="mode-note"></p>
+  </div>
   <div class="status" id="status"></div>
   <div class="actions" id="targets"></div>
 </div>

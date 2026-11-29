@@ -9,9 +9,10 @@ const EXT = { pdf: ".pdf", word: ".docx", excel: ".xlsx", ppt: ".pptx", txt: ".t
 
 // [from, to, short description]
 export const PAIRS = [
-  ["word", "pdf", "Turn a Word document into a PDF with headings, lists, tables and pictures."],
-  ["pdf", "word", "Get the text and tables of a PDF into an editable Word document."],
-  ["ppt", "pdf", "Turn PowerPoint slides into a PDF document."],
+  ["word", "pdf", "Turn a Word document into a PDF that looks exactly like the original."],
+  ["excel", "pdf", "Turn Excel sheets into a PDF with the same colours, borders and column widths."],
+  ["pdf", "word", "Make a Word file that looks exactly like the PDF, or an editable one."],
+  ["ppt", "pdf", "Turn PowerPoint slides into a PDF that keeps the slide design."],
   ["pdf", "ppt", "Turn every PDF page into a PowerPoint slide."],
   ["word", "txt", "Save the plain text of a Word document."],
   ["txt", "word", "Turn a text file into a Word document."],
@@ -39,6 +40,13 @@ const slug = (f, t) => `${f}-to-${t}`;
 const body = (h1, lead, accept) => `<div class="card">
   <div class="drop" id="drop"><input type="file"><div class="ico">📂</div><b>Click to choose a file</b> or drag &amp; drop it here<div class="small muted">${accept} · Files stay on your device — nothing is uploaded.</div></div>
   <p id="info" style="margin:12px 0 0"></p>
+  <div id="modebox" hidden>
+    <div class="tabs" style="margin:10px 0 4px">
+      <label class="pill"><input type="radio" name="mode" value="same" checked> 🎯 Same layout as original</label>
+      <label class="pill"><input type="radio" name="mode" value="simple"> ✏️ Editable text</label>
+    </div>
+    <p class="small muted" id="mode-note"></p>
+  </div>
   <div class="status" id="status"></div>
   <div class="actions" id="targets"></div>
 </div>`;

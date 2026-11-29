@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>PowerPoint to PDF Converter Online Free | SK Tech</title>
-<meta name="description" content="Convert PowerPoint to PDF online for free. Turn PowerPoint slides into a PDF document. Private — your file never leaves your device.">
+<meta name="description" content="Convert PowerPoint to PDF online for free. Turn PowerPoint slides into a PDF that keeps the slide design. Private — your file never leaves your device.">
 <meta property="og:title" content="PowerPoint to PDF Converter Online Free | SK Tech">
-<meta property="og:description" content="Convert PowerPoint to PDF online for free. Turn PowerPoint slides into a PDF document. Private — your file never leaves your device.">
+<meta property="og:description" content="Convert PowerPoint to PDF online for free. Turn PowerPoint slides into a PDF that keeps the slide design. Private — your file never leaves your device.">
 <!--#head-->
 </head>
 <body>
@@ -13,10 +13,17 @@
 <main class="container" data-to="pdf" data-from="pptx">
 <div class="crumbs"><a href="/converters">Converters</a> › PowerPoint to PDF</div>
 <h1>PowerPoint to PDF</h1>
-<p class="muted">Turn PowerPoint slides into a PDF document. <span class="urdu">PowerPoint فائل کو PDF میں تبدیل کریں</span></p>
+<p class="muted">Turn PowerPoint slides into a PDF that keeps the slide design. <span class="urdu">PowerPoint فائل کو PDF میں تبدیل کریں</span></p>
 <div class="card">
   <div class="drop" id="drop"><input type="file"><div class="ico">📂</div><b>Click to choose a file</b> or drag &amp; drop it here<div class="small muted">PowerPoint (.pptx) · Files stay on your device — nothing is uploaded.</div></div>
   <p id="info" style="margin:12px 0 0"></p>
+  <div id="modebox" hidden>
+    <div class="tabs" style="margin:10px 0 4px">
+      <label class="pill"><input type="radio" name="mode" value="same" checked> 🎯 Same layout as original</label>
+      <label class="pill"><input type="radio" name="mode" value="simple"> ✏️ Editable text</label>
+    </div>
+    <p class="small muted" id="mode-note"></p>
+  </div>
   <div class="status" id="status"></div>
   <div class="actions" id="targets"></div>
 </div>

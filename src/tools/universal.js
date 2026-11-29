@@ -2,7 +2,7 @@
 import JSZip from "jszip";
 import { $, fileDrop, downloadBlob, setStatus, fmtSize } from "../common.js";
 import { readFile, detectKind, ACCEPT, KINDS, LABEL } from "../convert/read.js";
-import { convert, targetsFor, OUTPUTS } from "../convert/write.js";
+import { convert, targetsFor, OUTPUTS, SAME_LAYOUT } from "../convert/write.js";
 
 const main = $("main");
 const preset = main.dataset.to || "";
@@ -24,6 +24,14 @@ async function load(file) {
     setStatus(status, "Reading file…");
     doc = await readFile(file, (m) => setStatus(status, m));
     const targets = targetsFor(kind, doc);
+    // "same layout" choice only where it applies
+    const same = (SAME_LAYOUT[kind] || []).filter((t) => targets.includes(t));
+    $("#modebox").hidden = !same.length;
+    $("#mode-note").textContent = same.length
+      ? `Same layout works for: ${same.map((t) => OUTPUTS[t].label).join(", ")}. ` + (kind === "pdf"
+        ? "Word pages will look exactly like the PDF (as pictures, not editable). Choose “Editable text” to edit the words."
+        : "The pages keep the fonts, colours, tables and margins of your file (text in the PDF is a picture, not selectable).")
+      : "";
     setStatus(status, doc.scanned
       ? "This PDF has no text inside (scanned pages), so it can only become pictures, PowerPoint or Word with pictures."
       : "Choose the format you want:");
@@ -48,7 +56,8 @@ async function run(to) {
   btns.querySelectorAll("button").forEach((b) => (b.disabled = true));
   try {
     setStatus(status, `Converting to ${OUTPUTS[to].label}…`);
-    const res = await convert(doc, to, (m) => setStatus(status, m));
+    const mode = document.querySelector("input[name=mode]:checked")?.value || "same";
+    const res = await convert(doc, to, (m) => setStatus(status, m), mode);
     if (res.files) {
       const zip = new JSZip();
       res.files.forEach((f) => zip.file(f.name, f.blob));
@@ -58,6 +67,7 @@ async function run(to) {
       downloadBlob(res.blob, res.name);
       setStatus(status, `Done! ${res.name} (${fmtSize(res.blob.size)}) downloaded. You can pick another format too.`);
     }
+    if (res.note) setStatus(status, status.textContent + " " + res.note);
     const nonLatin = /[^\u0000-ÿ–-…€]/.test(JSON.stringify(doc.blocks.filter((b) => b.t !== "img")));
     if (to === "pdf" && nonLatin) {
       setStatus(status, status.textContent + " Note: Urdu/Arabic and some special letters are not supported in PDF output yet — use Word output for those.");

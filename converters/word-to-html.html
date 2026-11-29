@@ -17,6 +17,13 @@
 <div class="card">
   <div class="drop" id="drop"><input type="file"><div class="ico">📂</div><b>Click to choose a file</b> or drag &amp; drop it here<div class="small muted">Word (.docx) · Files stay on your device — nothing is uploaded.</div></div>
   <p id="info" style="margin:12px 0 0"></p>
+  <div id="modebox" hidden>
+    <div class="tabs" style="margin:10px 0 4px">
+      <label class="pill"><input type="radio" name="mode" value="same" checked> 🎯 Same layout as original</label>
+      <label class="pill"><input type="radio" name="mode" value="simple"> ✏️ Editable text</label>
+    </div>
+    <p class="small muted" id="mode-note"></p>
+  </div>
   <div class="status" id="status"></div>
   <div class="actions" id="targets"></div>
 </div>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Images to PDF – JPG, PNG to PDF Online Free | SK Tech</title>
+<meta name="description" content="Combine JPG, PNG or WEBP photos into a single PDF file online for free. Choose page size and order. Nothing is uploaded.">
+<meta property="og:title" content="Images to PDF – JPG, PNG to PDF Online Free | SK Tech">
+<meta property="og:description" content="Combine JPG, PNG or WEBP photos into a single PDF file online for free. Choose page size and order. Nothing is uploaded.">
+<!--#head-->
+</head>
+<body>
+<!--#header-->
+<main class="container">
+<div class="crumbs"><a href="/converters">Converters</a> › Images to PDF</div>
+<h1>Images to PDF</h1>
+<p class="muted">Put photos, scans or screenshots into one PDF. <span class="urdu">تصویروں سے ایک پی ڈی ایف بنائیں</span></p>
+<div class="card">
+  <div class="drop" id="drop"><input type="file"><div class="ico">📂</div><b>Click to choose files</b> or drag &amp; drop them here<div class="small muted">Files stay on your device — nothing is uploaded.</div></div>
+  <div class="row">
+    <div><label for="size">Page size</label><select id="size"><option value="a4">A4 (fit image)</option><option value="letter">Letter (fit image)</option><option value="image">Same as image</option></select></div>
+    <div><label for="margin">Margin</label><select id="margin"><option value="20">Small</option><option value="0">None</option><option value="40">Large</option></select></div>
+  </div>
+  <ul class="files" id="list"></ul>
+  <div class="actions"><button class="btn" id="go" disabled>Create PDF</button><button class="btn ghost" id="clear">Clear</button></div>
+  <div class="status" id="status"></div>
+</div>
+<!--#ad-->
+</main>
+<!--#footer-->
+<script type="module" src="/src/common.js"></script>
+<script type="module" src="/src/tools/images-to-pdf.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stock Profit & Loss Calculator (PSX) – Commission, Tax, CGT | SK Tech</title>
+<meta name="description" content="Calculate your net profit or loss on PSX shares after broker commission, sales tax on commission and capital gains tax. Find your break-even price.">
+<meta property="og:title" content="Stock Profit & Loss Calculator (PSX) – Commission, Tax, CGT | SK Tech">
+<meta property="og:description" content="Calculate your net profit or loss on PSX shares after broker commission, sales tax on commission and capital gains tax. Find your break-even price.">
+<!--#head-->
+</head>
+<body>
+<!--#header-->
+<main class="container">
+<div class="crumbs"><a href="/calculators">Calculators</a> › Stock Profit &amp; Loss</div>
+<h1>Stock Profit &amp; Loss Calculator</h1>
+<p class="muted">Find your real profit after all charges. <span class="urdu">شیئرز پر کمیشن اور ٹیکس کے بعد اصل منافع یا نقصان معلوم کریں</span></p>
+<div class="card">
+  <div class="row">
+    <div><label for="qty">Number of shares</label><input id="qty" inputmode="decimal" value="1000"></div>
+    <div><label for="buy">Buy price (per share)</label><input id="buy" inputmode="decimal" value="100"></div>
+    <div><label for="sell">Sell price (per share)</label><input id="sell" inputmode="decimal" value="110"></div>
+  </div>
+  <div class="row">
+    <div><label for="comm">Broker commission (%)</label><input id="comm" inputmode="decimal" value="0.15"></div>
+    <div><label for="sst">Sales tax on commission (%)</label><input id="sst" inputmode="decimal" value="15"></div>
+    <div><label for="cgt">Capital gains tax on profit (%)</label><input id="cgt" inputmode="decimal" value="15"></div>
+  </div>
+  <p class="small muted">Default rates are typical examples only — enter the exact rates from your broker and tax status.</p>
+  <div class="result" id="out"></div>
+</div>
+<!--#ad-->
+<div class="content">
+  <h2>How it is calculated</h2>
+  <p>Commission is charged on both the buy value and the sell value, and sales tax is charged on the commission. Capital gains tax is applied only when there is a net profit. The break-even price is the sell price at which your net result is zero.</p>
+</div>
+</main>
+<!--#footer-->
+<script type="module" src="/src/common.js"></script>
+<script type="module" src="/src/tools/stock-profit.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Merge PDF & Split PDF Online Free | SK Tech</title>
+<meta name="description" content="Combine multiple PDF files into one, or split a PDF and extract selected pages online for free. No upload needed.">
+<meta property="og:title" content="Merge PDF & Split PDF Online Free | SK Tech">
+<meta property="og:description" content="Combine multiple PDF files into one, or split a PDF and extract selected pages online for free. No upload needed.">
+<!--#head-->
+</head>
+<body>
+<!--#header-->
+<main class="container">
+<div class="crumbs"><a href="/pdf-tools">PDF Tools</a> › Merge &amp; Split</div>
+<h1>Merge &amp; Split PDF</h1>
+<div class="tabs" id="tabs"><button class="on" data-t="merge">🧩 Merge PDFs</button><button data-t="split">✂️ Split / extract pages</button></div>
+<div class="card" id="merge">
+  <p class="muted">Join several PDF files into one. Use ↑ ↓ to set the order. <span class="urdu">کئی پی ڈی ایف کو ایک میں جوڑیں</span></p>
+  <div class="drop" id="mdrop"><input type="file"><div class="ico">📂</div><b>Choose PDF files</b> or drag &amp; drop them here</div>
+  <ul class="files" id="mlist"></ul>
+  <div class="actions"><button class="btn" id="mgo" disabled>Merge PDFs</button></div>
+  <div class="status" id="mstatus"></div>
+</div>
+<div class="card" id="split" hidden>
+  <p class="muted">Take out the pages you need. <span class="urdu">پی ڈی ایف سے مطلوبہ صفحات الگ کریں</span></p>
+  <div class="drop" id="sdrop"><input type="file"><div class="ico">📂</div><b>Choose a PDF</b> or drag &amp; drop it here</div>
+  <div class="row">
+    <div><label for="smode">What to do</label><select id="smode"><option value="range">Extract pages into one PDF</option><option value="each">Every page as a separate PDF (ZIP)</option></select></div>
+    <div><label for="range">Pages (e.g. 1-3, 5, 8-10)</label><input id="range" placeholder="1-3, 5"></div>
+  </div>
+  <div class="actions"><button class="btn" id="sgo" disabled>Split PDF</button></div>
+  <div class="status" id="sstatus"></div>
+</div>
+<!--#ad-->
+</main>
+<!--#footer-->
+<script type="module" src="/src/common.js"></script>
+<script type="module" src="/src/tools/merge-split.js"></script>
+</body>
+</html>

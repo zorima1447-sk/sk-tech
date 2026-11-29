@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PDF Editor Online Free – Add Text, Signature, White-out | SK Tech</title>
+<meta name="description" content="Edit PDF files online for free: add text, add your signature or an image, cover text with white-out, rotate or delete pages. Your PDF stays on your device.">
+<meta property="og:title" content="PDF Editor Online Free – Add Text, Signature, White-out | SK Tech">
+<meta property="og:description" content="Edit PDF files online for free: add text, add your signature or an image, cover text with white-out, rotate or delete pages. Your PDF stays on your device.">
+<!--#head-->
+</head>
+<body>
+<!--#header-->
+<main class="container">
+<div class="crumbs"><a href="/pdf-tools">PDF Tools</a> › Editor</div>
+<h1>PDF Editor</h1>
+<p class="muted">Open a PDF, make your changes, and save. <span class="urdu">پی ڈی ایف میں لکھیں، دستخط لگائیں، صفحے گھمائیں یا ہٹائیں</span></p>
+<div class="card" id="start">
+  <div class="drop" id="drop"><input type="file"><div class="ico">📂</div><b>Click to open a PDF</b> or drag &amp; drop it here<div class="small muted">Your PDF stays on your device — nothing is uploaded.</div></div>
+  <div class="status" id="status"></div>
+</div>
+<div id="editor" hidden>
+  <div class="card toolbar" id="toolbar">
+    <div class="tabs" id="modes">
+      <button data-mode="select" class="on">👆 Move / select</button>
+      <button data-mode="text">🔤 Add text</button>
+      <button data-mode="white">⬜ White-out</button>
+      <button data-mode="image">🖊️ Signature / image</button>
+    </div>
+    <div class="row" id="textopts">
+      <div><label for="fsize">Text size</label><select id="fsize"><option>8</option><option>10</option><option selected>12</option><option>14</option><option>16</option><option>20</option><option>24</option><option>32</option></select></div>
+      <div><label for="fcolor">Text colour</label><input id="fcolor" type="color" value="#000000" style="height:42px;padding:4px"></div>
+      <div><label for="ffont">Font</label><select id="ffont"><option value="Helvetica">Helvetica</option><option value="TimesRoman">Times</option><option value="Courier">Courier</option></select></div>
+    </div>
+    <p class="small muted" id="hint">Click on a page to place items. Drag items to move them. Select an item and press ✕ to remove it.</p>
+    <div class="actions">
+      <button class="btn" id="save">💾 Save PDF</button>
+      <button class="btn ghost" id="restart">Open another PDF</button>
+    </div>
+    <input type="file" id="imgpick" accept="image/png,image/jpeg" hidden>
+  </div>
+  <div id="pages"></div>
+  <div class="actions" style="justify-content:center"><button class="btn" id="save2">💾 Save PDF</button></div>
+</div>
+<!--#ad-->
+<style>
+  .pg { margin: 0 auto 18px; position: relative; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.12); }
+  .pg canvas { display: block; width: 100%; height: 100%; }
+  .pg .layer { position: absolute; inset: 0; }
+  .pg.deleted { opacity: .25; }
+  .pg-bar { display: flex; justify-content: space-between; align-items: center; max-width: 100%; margin: 0 auto 4px; font-size: 14px; }
+  .ann { position: absolute; cursor: move; touch-action: none; }
+  .ann.sel { outline: 2px dashed var(--blue); }
+  .ann.text { white-space: pre; min-width: 20px; line-height: 1.2; padding: 0; outline-offset: 2px; }
+  .ann.text:focus { cursor: text; }
+  .ann.white { background: #fff; outline: 1px solid #cbd5e1; }
+  .ann img { width: 100%; height: 100%; display: block; pointer-events: none; }
+  .ann .x { position: absolute; top: -12px; right: -12px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: var(--red); color: #fff; cursor: pointer; display: none; font-size: 12px; }
+  .ann.sel .x { display: block; }
+  .ann .rs { position: absolute; right: -6px; bottom: -6px; width: 14px; height: 14px; background: var(--blue); border-radius: 3px; cursor: nwse-resize; display: none; }
+  .ann.sel .rs { display: block; }
+</style>
+</main>
+<!--#footer-->
+<script type="module" src="/src/common.js"></script>
+<script type="module" src="/src/tools/pdf-editor.js"></script>
+</body>
+</html>

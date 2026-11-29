@@ -1,0 +1,20 @@
+{
+  "name": "SK Tech – Tools & Converters",
+  "short_name": "SK Tech",
+  "description": "Free calculators, file converters and PDF tools.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f8fc",
+  "theme_color": "#0b5cd5",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "PDF Editor", "url": "/pdf-tools/editor" },
+    { "name": "Image Converter", "url": "/converters/image" },
+    { "name": "Stock Calculator", "url": "/calculators/stock-profit" }
+  ]
+}

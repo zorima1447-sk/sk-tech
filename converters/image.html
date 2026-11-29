@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Image Converter – JPG to PNG, PNG to JPG, WEBP Online Free | SK Tech</title>
+<meta name="description" content="Convert images between JPG, PNG and WEBP online for free. Resize and compress photos in your browser. No upload, no sign up.">
+<meta property="og:title" content="Image Converter – JPG to PNG, PNG to JPG, WEBP Online Free | SK Tech">
+<meta property="og:description" content="Convert images between JPG, PNG and WEBP online for free. Resize and compress photos in your browser. No upload, no sign up.">
+<!--#head-->
+</head>
+<body>
+<!--#header-->
+<main class="container">
+<div class="crumbs"><a href="/converters">Converters</a> › Image</div>
+<h1>Image Converter (JPG, PNG, WEBP)</h1>
+<p class="muted">Convert, resize and compress many images at once. <span class="urdu">تصویر کا فارمیٹ بدلیں، سائز چھوٹا کریں</span></p>
+<div class="card">
+  <div class="drop" id="drop"><input type="file"><div class="ico">📂</div><b>Click to choose files</b> or drag &amp; drop them here<div class="small muted">Files stay on your device — nothing is uploaded.</div></div>
+  <div class="row">
+    <div><label for="fmt">Convert to</label><select id="fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WEBP</option></select></div>
+    <div><label for="q">Quality (JPG/WEBP): <span id="qv">90</span>%</label><input id="q" type="range" min="30" max="100" value="90"></div>
+    <div><label for="w">Max width in px (optional)</label><input id="w" inputmode="numeric" placeholder="keep original"></div>
+  </div>
+  <ul class="files" id="list"></ul>
+  <div class="actions"><button class="btn" id="go" disabled>Convert &amp; download</button><button class="btn ghost" id="clear">Clear</button></div>
+  <div class="status" id="status"></div>
+</div>
+<!--#ad-->
+<div class="content"><h2>Which format should I use?</h2><p><b>JPG</b> is best for photos and small file size. <b>PNG</b> keeps sharp edges and transparent backgrounds (logos, screenshots). <b>WEBP</b> gives the smallest files and works in all modern browsers.</p></div>
+</main>
+<!--#footer-->
+<script type="module" src="/src/common.js"></script>
+<script type="module" src="/src/tools/image.js"></script>
+</body>
+</html>

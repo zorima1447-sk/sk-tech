@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Excel to PDF Converter Online Free – XLSX, CSV to PDF | SK Tech</title>
+<meta name="description" content="Convert Excel (.xlsx) or CSV spreadsheets to a neat PDF table online for free. No upload — runs in your browser.">
+<meta property="og:title" content="Excel to PDF Converter Online Free – XLSX, CSV to PDF | SK Tech">
+<meta property="og:description" content="Convert Excel (.xlsx) or CSV spreadsheets to a neat PDF table online for free. No upload — runs in your browser.">
+<!--#head-->
+</head>
+<body>
+<!--#header-->
+<main class="container">
+<div class="crumbs"><a href="/converters">Converters</a> › Excel to PDF</div>
+<h1>Excel to PDF</h1>
+<p class="muted">Make a printable PDF from your spreadsheet. <span class="urdu">ایکسل شیٹ کو پی ڈی ایف میں بدلیں</span></p>
+<div class="card">
+  <div class="drop" id="drop"><input type="file"><div class="ico">📂</div><b>Click to choose a file</b> or drag &amp; drop it here<div class="small muted">Files stay on your device — nothing is uploaded.</div></div>
+  <div class="row">
+    <div><label for="orient">Page</label><select id="orient"><option value="auto">Auto (landscape for wide sheets)</option><option value="p">Portrait</option><option value="l">Landscape</option></select></div>
+    <div><label for="size">Paper</label><select id="size"><option value="a4">A4</option><option value="letter">Letter</option><option value="legal">Legal</option></select></div>
+    <div><label for="sheets">Sheets</label><select id="sheets"><option value="all">All sheets</option><option value="first">First sheet only</option></select></div>
+  </div>
+  <div class="actions"><button class="btn" id="go" disabled>Convert to PDF</button></div>
+  <div class="status" id="status"></div>
+  <p class="note">Supports .xlsx and .csv files. Old .xls files: open and “Save As” .xlsx first.</p>
+</div>
+<!--#ad-->
+</main>
+<!--#footer-->
+<script type="module" src="/src/common.js"></script>
+<script type="module" src="/src/tools/excel-to-pdf.js"></script>
+</body>
+</html>

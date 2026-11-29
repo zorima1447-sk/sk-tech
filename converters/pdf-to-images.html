@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PDF to JPG / PNG Converter Online Free | SK Tech</title>
+<meta name="description" content="Convert every page of a PDF into JPG or PNG images online for free. Download as a ZIP. Your PDF never leaves your device.">
+<meta property="og:title" content="PDF to JPG / PNG Converter Online Free | SK Tech">
+<meta property="og:description" content="Convert every page of a PDF into JPG or PNG images online for free. Download as a ZIP. Your PDF never leaves your device.">
+<!--#head-->
+</head>
+<body>
+<!--#header-->
+<main class="container">
+<div class="crumbs"><a href="/converters">Converters</a> › PDF to Images</div>
+<h1>PDF to JPG / PNG</h1>
+<p class="muted">Save each PDF page as a picture. <span class="urdu">پی ڈی ایف کے صفحات کو تصویر میں بدلیں</span></p>
+<div class="card">
+  <div class="drop" id="drop"><input type="file"><div class="ico">📂</div><b>Click to choose a file</b> or drag &amp; drop it here<div class="small muted">Files stay on your device — nothing is uploaded.</div></div>
+  <div class="row">
+    <div><label for="fmt">Format</label><select id="fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div>
+    <div><label for="dpi">Quality</label><select id="dpi"><option value="1.5">Normal (108 DPI)</option><option value="2.5" selected>High (180 DPI)</option><option value="4">Very high (288 DPI)</option></select></div>
+  </div>
+  <div class="actions"><button class="btn" id="go" disabled>Convert</button></div>
+  <div class="status" id="status"></div>
+</div>
+<!--#ad-->
+</main>
+<!--#footer-->
+<script type="module" src="/src/common.js"></script>
+<script type="module" src="/src/tools/pdf-to-images.js"></script>
+</body>
+</html>

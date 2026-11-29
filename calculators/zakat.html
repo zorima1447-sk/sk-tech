@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zakat Calculator Pakistan – Gold, Silver, Cash, Business | SK Tech</title>
+<meta name="description" content="Calculate zakat (2.5%) on cash, gold, silver, business stock and investments. Checks the nisab using today's gold or silver price that you enter.">
+<meta property="og:title" content="Zakat Calculator Pakistan – Gold, Silver, Cash, Business | SK Tech">
+<meta property="og:description" content="Calculate zakat (2.5%) on cash, gold, silver, business stock and investments. Checks the nisab using today's gold or silver price that you enter.">
+<!--#head-->
+</head>
+<body>
+<!--#header-->
+<main class="container">
+<div class="crumbs"><a href="/calculators">Calculators</a> › Zakat</div>
+<h1>Zakat Calculator</h1>
+<p class="muted">Zakat is 2.5% of zakatable wealth held for one lunar year above the nisab. <span class="urdu">زکوٰۃ کا حساب — آج کا سونے اور چاندی کا ریٹ خود درج کریں</span></p>
+<div class="card">
+  <h3>Today's prices (per tola)</h3>
+  <div class="row">
+    <div><label for="gp">Gold price per tola</label><input id="gp" inputmode="decimal" placeholder="enter today's rate"></div>
+    <div><label for="sp">Silver price per tola</label><input id="sp" inputmode="decimal" placeholder="enter today's rate"></div>
+    <div><label for="nis">Nisab based on</label><select id="nis"><option value="silver">Silver (52.5 tola)</option><option value="gold">Gold (7.5 tola)</option></select></div>
+  </div>
+  <h3>Your assets</h3>
+  <div class="row">
+    <div><label for="cash">Cash in hand &amp; bank</label><input id="cash" inputmode="decimal" value="0"></div>
+    <div><label for="gold">Gold (tola)</label><input id="gold" inputmode="decimal" value="0"></div>
+    <div><label for="silver">Silver (tola)</label><input id="silver" inputmode="decimal" value="0"></div>
+    <div><label for="biz">Business stock / goods for sale</label><input id="biz" inputmode="decimal" value="0"></div>
+    <div><label for="inv">Shares / investments (market value)</label><input id="inv" inputmode="decimal" value="0"></div>
+    <div><label for="lent">Money lent to others (expected back)</label><input id="lent" inputmode="decimal" value="0"></div>
+  </div>
+  <h3>Deductions</h3>
+  <div class="row"><div><label for="debt">Debts / bills due now</label><input id="debt" inputmode="decimal" value="0"></div></div>
+  <div class="result" id="out"></div>
+  <p class="small muted">This is a general guide. For your specific situation, ask a qualified scholar.</p>
+</div>
+<!--#ad-->
+</main>
+<!--#footer-->
+<script type="module" src="/src/common.js"></script>
+<script type="module" src="/src/tools/zakat.js"></script>
+</body>
+</html>

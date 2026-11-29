@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Loan EMI Calculator – Monthly Instalment & Schedule | SK Tech</title>
+<meta name="description" content="Calculate the monthly instalment (EMI) for a car, home or personal loan, plus total interest and a full month-by-month repayment schedule.">
+<meta property="og:title" content="Loan EMI Calculator – Monthly Instalment & Schedule | SK Tech">
+<meta property="og:description" content="Calculate the monthly instalment (EMI) for a car, home or personal loan, plus total interest and a full month-by-month repayment schedule.">
+<!--#head-->
+</head>
+<body>
+<!--#header-->
+<main class="container">
+<div class="crumbs"><a href="/calculators">Calculators</a> › Loan EMI</div>
+<h1>Loan / EMI Calculator</h1>
+<div class="card">
+  <div class="row">
+    <div><label for="p">Loan amount</label><input id="p" inputmode="decimal" value="1000000"></div>
+    <div><label for="r">Yearly interest / markup rate (%)</label><input id="r" inputmode="decimal" value="18"></div>
+    <div><label for="n">Duration (months)</label><input id="n" inputmode="numeric" value="36"></div>
+  </div>
+  <div class="result" id="out"></div>
+  <details style="margin-top:12px"><summary>Show month-by-month schedule</summary><div id="sched" style="overflow:auto;max-height:420px"></div></details>
+</div>
+<!--#ad-->
+</main>
+<!--#footer-->
+<script type="module" src="/src/common.js"></script>
+<script type="module" src="/src/tools/loan-emi.js"></script>
+</body>
+</html>

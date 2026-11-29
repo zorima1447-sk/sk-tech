@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stock Average Calculator – Average Share Price | SK Tech</title>
+<meta name="description" content="Calculate the average price of your shares after buying at different prices. Plan how many shares to buy to reach a target average.">
+<meta property="og:title" content="Stock Average Calculator – Average Share Price | SK Tech">
+<meta property="og:description" content="Calculate the average price of your shares after buying at different prices. Plan how many shares to buy to reach a target average.">
+<!--#head-->
+</head>
+<body>
+<!--#header-->
+<main class="container">
+<div class="crumbs"><a href="/calculators">Calculators</a> › Stock Average</div>
+<h1>Stock Average Calculator</h1>
+<p class="muted">Add each purchase to get your average buy price. <span class="urdu">مختلف قیمتوں پر خریدے گئے شیئرز کی اوسط قیمت</span></p>
+<div class="card">
+  <table style="width:100%;border-collapse:collapse" id="lots">
+    <thead><tr><th style="text-align:left">Shares</th><th style="text-align:left">Price</th><th></th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div class="actions"><button class="btn ghost" id="add">+ Add purchase</button></div>
+  <div class="result" id="out"></div>
+</div>
+<div class="card">
+  <h2 style="margin-top:0">Reach a target average</h2>
+  <div class="row">
+    <div><label for="tprice">Current market price</label><input id="tprice" inputmode="decimal" placeholder="e.g. 80"></div>
+    <div><label for="target">Target average price</label><input id="target" inputmode="decimal" placeholder="e.g. 90"></div>
+  </div>
+  <div class="result" id="out2">Enter a market price below your average and a target average between them.</div>
+</div>
+<!--#ad-->
+</main>
+<!--#footer-->
+<script type="module" src="/src/common.js"></script>
+<script type="module" src="/src/tools/average-cost.js"></script>
+</body>
+</html>

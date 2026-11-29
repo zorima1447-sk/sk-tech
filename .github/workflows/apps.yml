@@ -1,0 +1,122 @@
+# Builds the Windows installer (.exe) and the Android app (.apk) and publishes
+# them as a GitHub Release. The website links to:
+#   https://github.com/<owner>/<repo>/releases/latest/download/SK-Tech-Setup.exe
+#   https://github.com/<owner>/<repo>/releases/latest/download/SK-Tech.apk
+#
+# Optional repository secrets for a permanent Android signing key (recommended,
+# so new versions install over old ones):
+#   ANDROID_KEYSTORE_BASE64   base64 of the .jks / .keystore file
+#   ANDROID_KEYSTORE_PASSWORD keystore and key password
+#   ANDROID_KEY_ALIAS         key alias (default: sktech)
+name: Build apps
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ["README.md", "**/*.md"]
+
+concurrency:
+  group: build-apps
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+        env: { APP_BUILD: "1" }
+      - name: Package Windows installer
+        shell: bash
+        run: |
+          mkdir -p desktop/app
+          cp -r dist/. desktop/app/
+          cp public/icons/icon-512.png desktop/icon.png
+          cd desktop
+          npm install --no-audit --no-fund
+          npm pkg set version=1.0.${{ github.run_number }}
+          npx electron-builder --win --publish never
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: desktop/dist/SK-Tech-Setup.exe, if-no-files-found: error }
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - run: npm ci
+      - run: npm run build
+        env: { APP_BUILD: "1" }
+      - name: Create Android project
+        working-directory: mobile
+        run: |
+          npm install --no-audit --no-fund
+          mkdir -p www && cp -r ../dist/. www/
+          npx cap add android
+          npx cap sync android
+          # version number grows with every build so updates install over the old app
+          sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
+      - name: App icons
+        working-directory: mobile/android/app/src/main/res
+        run: |
+          rm -rf mipmap-anydpi-v26
+          for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            dir=mipmap-${d%%:*}; size=${d##*:}
+            mkdir -p $dir
+            for n in ic_launcher ic_launcher_round ic_launcher_foreground; do
+              convert ../../../../../../public/icons/icon-512.png -resize ${size}x${size} $dir/$n.png
+            done
+          done
+      - name: Build APK
+        working-directory: mobile/android
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          chmod +x gradlew
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            ./gradlew assembleRelease --no-daemon \
+              -Pandroid.injected.signing.store.file="$RUNNER_TEMP/release.jks" \
+              -Pandroid.injected.signing.store.password="$KS_PASS" \
+              -Pandroid.injected.signing.key.alias="${KS_ALIAS:-sktech}" \
+              -Pandroid.injected.signing.key.password="$KS_PASS"
+            cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/SK-Tech.apk"
+          else
+            echo "::warning::No signing key secret set - building a debug-signed APK."
+            ./gradlew assembleDebug --no-daemon
+            cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/SK-Tech.apk"
+          fi
+      - uses: actions/upload-artifact@v4
+        with: { name: android, path: SK-Tech.apk, if-no-files-found: error }
+
+  release:
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: SK Tech 1.0.${{ github.run_number }}
+          make_latest: "true"
+          body: |
+            - **Windows:** SK-Tech-Setup.exe
+            - **Android:** SK-Tech.apk
+          files: |
+            out/SK-Tech-Setup.exe
+            out/SK-Tech.apk

@@ -1,0 +1,6 @@
+{
+  "appId": "pk.sktech.app",
+  "appName": "SK Tech",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}

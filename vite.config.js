@@ -5,7 +5,7 @@ import { resolve, relative, sep } from "node:path";
 // Every .html file in the project (except partials / node_modules / dist) is a page.
 function findPages(dir, out = []) {
   for (const name of readdirSync(dir)) {
-    if (["node_modules", "dist", "partials", "public", ".git", "src"].includes(name)) continue;
+    if (["node_modules", "dist", "partials", "public", ".git", "src", "desktop", "mobile", "scripts", ".github"].includes(name)) continue;
     const p = resolve(dir, name);
     if (statSync(p).isDirectory()) findPages(p, out);
     else if (name.endsWith(".html")) out.push(p);
@@ -19,7 +19,9 @@ export default defineConfig(({ mode }) => {
   // production domain is used automatically (also after a custom domain is added).
   const prod = env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : "";
   const SITE_URL = (env.SITE_URL || prod || "https://sk-tech-five.vercel.app").replace(/\/$/, "");
-  const ADSENSE = env.ADSENSE_CLIENT || ""; // e.g. ca-pub-1234567890123456
+  // APP_BUILD=1: build for the Windows / Android apps (no ads; links point at .html files)
+  const APP = env.APP_BUILD === "1";
+  const ADSENSE = APP ? "" : env.ADSENSE_CLIENT || ""; // e.g. ca-pub-1234567890123456
   const EMAIL = env.CONTACT_EMAIL || "";
   const contact = EMAIL
     ? `<div class="card"><p>📧 Email: <a href="mailto:${EMAIL}">${EMAIL}</a></p><p class="small muted">We usually reply within 2 working days.</p></div>`
@@ -53,7 +55,7 @@ export default defineConfig(({ mode }) => {
           order: "pre",
           handler(html, ctx) {
             const url = urlFor(ctx.filename);
-            return html
+            const out = html
               .replace("<!--#head-->", part("head.html"))
               .replace("<!--#header-->", part("header.html"))
               .replace("<!--#footer-->", part("footer.html"))
@@ -64,9 +66,19 @@ export default defineConfig(({ mode }) => {
               .replaceAll("%SITE_URL%", SITE_URL)
               .replaceAll("%PAGE_URL%", SITE_URL + (url === "/" ? "/" : url))
               .replaceAll("%YEAR%", String(new Date().getFullYear()));
+            if (!APP) return out;
+            // inside the apps there is no web server with clean URLs: link to the real files
+            const known = new Set(pages.map(urlFor));
+            return out.replace(/href="(\/[^"#?.]*)"/g, (m, u) => {
+              const clean = u === "/" ? "/" : u.replace(/\/$/, "");
+              if (!known.has(clean)) return m;
+              const isDir = pages.some((f) => urlFor(f) === clean && f.endsWith("index.html"));
+              return `href="${clean === "/" ? "/index.html" : isDir ? clean + "/index.html" : clean + ".html"}"`;
+            });
           },
         },
         generateBundle() {
+          if (APP) return; // sitemap / robots / ads.txt are only for the website
           const today = new Date().toISOString().slice(0, 10);
           const urls = pages.map(urlFor).sort();
           this.emitFile({

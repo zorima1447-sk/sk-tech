@@ -3,3 +3,8 @@ dist/
 .env
 .env.local
 .vercel/
+desktop/app/
+desktop/dist/
+desktop/icon.png
+mobile/www/
+mobile/android/

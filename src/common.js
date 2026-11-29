@@ -28,10 +28,30 @@ export function money(n, digits = 2) {
 }
 
 export function downloadBlob(blob, name) {
+  const cap = window.Capacitor;
+  if (cap?.isNativePlatform?.()) return saveInApp(cap, blob, name);
   const url = URL.createObjectURL(blob);
   const a = Object.assign(document.createElement("a"), { href: url, download: name });
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+/** Android app: save the file in Documents/SK Tech and offer to open / share it. */
+async function saveInApp(cap, blob, name) {
+  const Filesystem = cap.registerPlugin("Filesystem");
+  const Share = cap.registerPlugin("Share");
+  const data = await new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(String(r.result).split(",")[1]); r.onerror = () => rej(r.error);
+    r.readAsDataURL(blob);
+  });
+  let uri;
+  try {
+    uri = (await Filesystem.writeFile({ path: `SK Tech/${name}`, data, directory: "DOCUMENTS", recursive: true })).uri;
+  } catch {
+    uri = (await Filesystem.writeFile({ path: name, data, directory: "CACHE" })).uri;
+  }
+  try { await Share.share({ title: name, files: [uri] }); } catch { /* user closed the share sheet */ }
 }
 
 export function baseName(name) { return name.replace(/\.[^.]+$/, ""); }

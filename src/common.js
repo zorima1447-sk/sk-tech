@@ -86,6 +86,11 @@ export function money(n, digits = 2) {
   return Number(n).toLocaleString("en-PK", { minimumFractionDigits: digits, maximumFractionDigits: digits });
 }
 
+/**
+ * Save a file. Android app: Android's "Save as" screen (choose folder + name).
+ * Windows app: Electron shows its "Save as" window for every download.
+ * Browsers: normal download (Downloads folder) plus a message saying so.
+ */
 export function downloadBlob(blob, name) {
   const cap = window.Capacitor;
   if (cap?.isNativePlatform?.()) return saveInApp(cap, blob, name);
@@ -93,24 +98,41 @@ export function downloadBlob(blob, name) {
   const a = Object.assign(document.createElement("a"), { href: url, download: name });
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
+  toast(/Electron/.test(navigator.userAgent) ? `💾 Choose where to save ${name}` : `⬇ ${name} — saved in your Downloads folder`);
 }
 
-/** Android app: save the file in Documents/SK Tech and offer to open / share it. */
+/** Android app: write the file to the app cache, then let the user pick folder + name. */
 async function saveInApp(cap, blob, name) {
   const Filesystem = cap.registerPlugin("Filesystem");
-  const Share = cap.registerPlugin("Share");
   const data = await new Promise((res, rej) => {
     const r = new FileReader();
     r.onload = () => res(String(r.result).split(",")[1]); r.onerror = () => rej(r.error);
     r.readAsDataURL(blob);
   });
-  let uri;
+  const { uri } = await Filesystem.writeFile({ path: name, data, directory: "CACHE" });
   try {
-    uri = (await Filesystem.writeFile({ path: `SK Tech/${name}`, data, directory: "DOCUMENTS", recursive: true })).uri;
-  } catch {
-    uri = (await Filesystem.writeFile({ path: name, data, directory: "CACHE" })).uri;
+    const res = await cap.registerPlugin("SaveAs").save({ source: uri, name, mimeType: blob.type || "application/octet-stream" });
+    toast(res.saved ? `✅ Saved: ${res.name || name}` : "Not saved (cancelled).");
+    return;
+  } catch (e) {
+    // older app without the SaveAs plugin: offer the share sheet instead
+    if (!String(e?.message || e).includes("not implemented")) { toast(String(e?.message || e)); return; }
   }
-  try { await Share.share({ title: name, files: [uri] }); } catch { /* user closed the share sheet */ }
+  try { await cap.registerPlugin("Share").share({ title: name, files: [uri] }); } catch { /* closed */ }
+}
+
+/** Small message at the bottom of the screen. */
+export function toast(msg, ms = 4500) {
+  let el = document.getElementById("sk-toast");
+  if (!el) {
+    el = Object.assign(document.createElement("div"), { id: "sk-toast" });
+    el.setAttribute("role", "status");
+    document.body.append(el);
+  }
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("show"), ms);
 }
 
 export function baseName(name) { return name.replace(/\.[^.]+$/, ""); }

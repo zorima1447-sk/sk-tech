@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QR Code Generator Free – Link, WhatsApp, WiFi, Contact, File | SK Tech</title>
+<meta name="description" content="Make a QR code for free: website link, text, WhatsApp chat, WiFi password, phone, email, contact card or a file. Download as PNG or SVG. No sign up.">
+<meta property="og:title" content="QR Code Generator Free – Link, WhatsApp, WiFi, Contact, File | SK Tech">
+<meta property="og:description" content="Make a QR code for a link, WhatsApp, WiFi, contact or file. Download PNG or SVG.">
+<!--#head-->
+</head>
+<body>
+<!--#header-->
+<main class="container">
+<div class="crumbs"><a href="/converters">Converters</a> › QR Code</div>
+<h1>QR Code Generator</h1>
+<p class="muted">Make a QR code for a link, WhatsApp, WiFi, contact or file. <span class="urdu">کسی بھی لنک، واٹس ایپ، وائی فائی یا فائل کا کیو آر کوڈ بنائیں</span></p>
+<div class="card">
+  <div class="tabs" id="kinds">
+    <button data-k="url" class="on">🔗 Link</button><button data-k="text">📝 Text</button><button data-k="wa">💬 WhatsApp</button>
+    <button data-k="wifi">📶 WiFi</button><button data-k="tel">📞 Phone</button><button data-k="email">✉️ Email</button>
+    <button data-k="vcard">👤 Contact</button><button data-k="file">📁 File</button>
+  </div>
+  <div id="form"></div>
+  <div class="row">
+    <div><label for="fg">Colour</label><input id="fg" type="color" value="#000000" style="height:42px;padding:4px"></div>
+    <div><label for="bg">Background</label><input id="bg" type="color" value="#ffffff" style="height:42px;padding:4px"></div>
+    <div><label for="size">Size (px)</label><select id="size"><option>256</option><option selected>512</option><option>1024</option><option>2048</option></select></div>
+    <div><label for="ecl">Error correction</label><select id="ecl"><option value="L">Low (more data)</option><option value="M" selected>Medium</option><option value="Q">High</option><option value="H">Highest (for printing)</option></select></div>
+  </div>
+  <div class="result" style="text-align:center">
+    <canvas id="qr" style="max-width:280px;width:100%;image-rendering:pixelated"></canvas>
+    <p class="small muted" id="qinfo"></p>
+    <div class="actions" style="justify-content:center"><button class="btn" id="png" disabled>⬇ Download PNG</button><button class="btn ghost" id="svg" disabled>⬇ Download SVG</button></div>
+  </div>
+</div>
+<!--#ad-->
+<div class="content">
+  <h2>QR code for a file</h2>
+  <p>A QR code can hold only about 2–3 KB of data — enough for a short text file, but not for a PDF, photo or video. For a bigger file, upload it to Google Drive or Dropbox, set it to “Anyone with the link can view”, copy the share link, and make a QR code of that link: anyone who scans it can open the file.</p>
+</div>
+</main>
+<!--#footer-->
+<script type="module" src="/src/common.js"></script>
+<script type="module" src="/src/tools/qr.js"></script>
+</body>
+</html>

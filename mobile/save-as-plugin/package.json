@@ -1,0 +1,10 @@
+{
+  "name": "capacitor-save-as",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android 'Save as' dialog for SK Tech: the user picks the folder and file name",
+  "main": "index.js",
+  "files": ["android/src/main/", "android/build.gradle", "index.js"],
+  "capacitor": { "android": { "src": "android" } },
+  "peerDependencies": { "@capacitor/core": ">=8.0.0" }
+}

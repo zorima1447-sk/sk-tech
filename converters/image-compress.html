@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Compress Image Online – Reduce Photo Size to 100 KB, 50 KB | SK Tech</title>
+<meta name="description" content="Compress JPG, PNG and WEBP photos online for free. Reduce a picture to under 100 KB, 50 KB or any size for online forms, CNIC / passport uploads and WhatsApp. No upload — works in your browser.">
+<meta property="og:title" content="Compress Image Online – Reduce Photo Size to 100 KB, 50 KB | SK Tech">
+<meta property="og:description" content="Reduce a picture to under 100 KB, 50 KB or any size. Free and private.">
+<!--#head-->
+</head>
+<body>
+<!--#header-->
+<main class="container">
+<div class="crumbs"><a href="/converters">Converters</a> › Compress Image</div>
+<h1>Compress Image</h1>
+<p class="muted">Make photos smaller — for example under 100 KB for online forms. <span class="urdu">تصویر کا سائز کم کریں — فارم کے لیے 100 کے بی سے کم</span></p>
+<div class="card">
+  <div class="drop" id="drop"><input type="file"><div class="ico">🖼️</div><b>Click to choose pictures</b> or drag &amp; drop them here<div class="small muted">JPG, PNG, WEBP · files stay on your device.</div></div>
+  <div class="tabs" style="margin-top:12px">
+    <label class="pill"><input type="radio" name="mode" value="target" checked> 🎯 Target size</label>
+    <label class="pill"><input type="radio" name="mode" value="quality"> 🎚️ Quality</label>
+  </div>
+  <div class="row">
+    <div id="target-box"><label for="target">Make each picture smaller than (KB)</label>
+      <select id="target"><option>20</option><option>50</option><option selected>100</option><option>200</option><option>300</option><option>500</option><option>1000</option></select></div>
+    <div id="quality-box" hidden><label for="q">Quality: <span id="qv">75</span>%</label><input id="q" type="range" min="20" max="95" value="75"></div>
+    <div><label for="maxw">Largest side (px)</label>
+      <select id="maxw"><option value="0">Keep original</option><option value="2560">2560</option><option value="1920">1920</option><option value="1280" selected>1280</option><option value="1024">1024</option><option value="800">800</option><option value="600">600</option></select></div>
+    <div><label for="fmt">Save as</label>
+      <select id="fmt"><option value="image/jpeg">JPG (smallest for photos)</option><option value="image/webp">WEBP</option></select></div>
+  </div>
+  <ul class="files" id="list"></ul>
+  <div class="actions"><button class="btn" id="go" disabled>Compress</button><button class="btn ghost" id="clear">Clear</button></div>
+  <div class="status" id="status"></div>
+</div>
+<!--#ad-->
+<div class="content">
+  <h2>Tips</h2>
+  <ul><li>Most online forms (jobs, admissions, CNIC/passport photos) ask for less than 100 KB or 200 KB — choose that as the target.</li>
+  <li>For a 50 KB or 20 KB limit, also choose a smaller “Largest side”, such as 800 or 600 px.</li></ul>
+</div>
+</main>
+<!--#footer-->
+<script type="module" src="/src/common.js"></script>
+<script type="module" src="/src/tools/image-compress.js"></script>
+</body>
+</html>

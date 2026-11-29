@@ -95,3 +95,5 @@ input:focus, select:focus, textarea:focus { outline: 2px solid #bfd4fb; border-c
 .pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; margin: 0; font-weight: 500; background: #fff; }
 .pill input { width: auto; margin: 0; }
 .pill:has(input:checked) { border-color: var(--blue); background: #e8f0fe; color: var(--blue); }
+#sk-toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 30px); opacity: 0; transition: .25s; z-index: 100; background: #0f172a; color: #fff; padding: 11px 18px; border-radius: 12px; font-size: 15px; max-width: calc(100vw - 32px); box-shadow: 0 8px 30px rgba(0,0,0,.25); pointer-events: none; }
+#sk-toast.show { opacity: 1; transform: translate(-50%, 0); }

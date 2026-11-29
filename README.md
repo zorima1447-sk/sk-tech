@@ -20,7 +20,7 @@ Sab files user ke apne browser mein process hoti hain — server par upload nahi
 | Naam | Kya hai |
 |---|---|
 | `SITE_URL` | (Optional) Website ka address. Na dein to Vercel ka asli production address khud lag jata hai — domain kharidne ke baad bhi. |
-| `CONTACT_EMAIL` | Contact page par dikhne wala email |
+| `CONTACT_EMAIL` | (Optional) Contact email — default `info@sktraderpk.com` |
 | `ADSENSE_CLIENT` | AdSense approval ke baad: `ca-pub-xxxxxxxxxxxxxxxx` — ads aur `ads.txt` khud lag jayenge |
 | `VITE_EXE_URL` | Windows installer (.exe) ka download link |
 | `VITE_APK_URL` | Android (.apk) ka download link |

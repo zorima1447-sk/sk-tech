@@ -22,7 +22,7 @@ export default defineConfig(({ mode }) => {
   // APP_BUILD=1: build for the Windows / Android apps (no ads; links point at .html files)
   const APP = env.APP_BUILD === "1";
   const ADSENSE = APP ? "" : env.ADSENSE_CLIENT || ""; // e.g. ca-pub-1234567890123456
-  const EMAIL = env.CONTACT_EMAIL || "";
+  const EMAIL = env.CONTACT_EMAIL || "info@sktraderpk.com";
   const contact = EMAIL
     ? `<div class="card"><p>📧 Email: <a href="mailto:${EMAIL}">${EMAIL}</a></p><p class="small muted">We usually reply within 2 working days.</p></div>`
     : `<div class="card"><p>📧 Our contact email is coming soon.</p></div>`;
@@ -61,6 +61,7 @@ export default defineConfig(({ mode }) => {
               .replace("<!--#footer-->", part("footer.html"))
               .replaceAll("<!--#ad-->", adSlot)
               .replace("<!--#contact-->", contact)
+              .replaceAll("%EMAIL%", EMAIL)
               .replace("<!--#converter-tiles-->", part("converter-tiles.html"))
               .replace("<!--#adsense-->", adsHead)
               .replaceAll("%SITE_URL%", SITE_URL)

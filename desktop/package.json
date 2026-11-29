@@ -2,7 +2,7 @@
   "name": "sk-tech-desktop",
   "productName": "SK Tech",
   "version": "1.0.0",
-  "description": "SK Tech – calculators, converters and PDF tools",
+  "description": "SK Tech \u2013 calculators, converters and PDF tools",
   "author": "SK Tech",
   "main": "main.js",
   "private": true,
@@ -17,13 +17,31 @@
   "build": {
     "appId": "pk.sktech.desktop",
     "productName": "SK Tech",
-    "files": ["main.js", "icon.png", "app/**/*"],
-    "win": { "target": "nsis", "icon": "icon.png" },
+    "files": [
+      "main.js",
+      "icon.png",
+      "app/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.png"
+    },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "artifactName": "SK-Tech-Setup.exe"
-    }
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "zorima1447-sk",
+        "repo": "sk-tech",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
   }
 }

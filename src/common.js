@@ -14,6 +14,41 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   navigator.serviceWorker.register("/sw.js").catch(() => {});
 }
 
+// ---- Android app: tell the user when a newer version is available ----
+const APP_VERSION = import.meta.env.VITE_APP_VERSION;
+if (APP_VERSION && window.Capacitor?.isNativePlatform?.()) checkAppUpdate();
+
+async function checkAppUpdate() {
+  const KEY = "sktech-update-check";
+  try {
+    const last = JSON.parse(localStorage.getItem(KEY) || "null");
+    let latest = last && Date.now() - last.t < 6 * 3600 * 1000 ? last.v : null;
+    if (!latest) {
+      const r = await fetch("https://api.github.com/repos/zorima1447-sk/sk-tech/releases/latest", { headers: { Accept: "application/vnd.github+json" } });
+      if (!r.ok) return;
+      latest = String((await r.json()).tag_name || "").replace(/^v/, "");
+      localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), v: latest }));
+    }
+    if (!newer(latest, APP_VERSION) || sessionStorage.getItem("sktech-update-hidden") === latest) return;
+    const bar = document.createElement("div");
+    bar.className = "update-bar";
+    bar.innerHTML = `<span>🔔 New version ${latest} is available <span class="urdu" style="display:inline;color:inherit">— نیا ورژن</span></span>
+      <a class="btn sm" href="https://github.com/zorima1447-sk/sk-tech/releases/latest/download/SK-Tech.apk">Update</a>
+      <button class="btn ghost sm" type="button" aria-label="Later">✕</button>`;
+    bar.querySelector("button").onclick = () => { sessionStorage.setItem("sktech-update-hidden", latest); bar.remove(); };
+    document.body.prepend(bar);
+  } catch { /* offline: check again next time */ }
+}
+
+/** true if version a (e.g. "1.0.12") is newer than b */
+export function newer(a, b) {
+  const pa = String(a).split(".").map(Number), pb = String(b).split(".").map(Number);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) > (pb[i] || 0);
+  }
+  return false;
+}
+
 // ---- helpers used by the tools ----
 export const $ = (s, el = document) => el.querySelector(s);
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)];
